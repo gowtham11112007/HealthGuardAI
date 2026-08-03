@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics | HealthGuard AI — Chapman–Kolmogorov Equation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+                                <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-mark">HG</span>
+                <div>
+                    <strong>HealthGuard AI</strong>
+                    <small>Health Risk Forecasting</small>
+                </div>
+            </div>
+            <nav>
+                <p class="nav-section-label">Main</p>
+                <a href="{{ url_for('index') }}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg></span>
+                    <span class="nav-label">Overview</span>
+                </a>
+                <a href="{{ url_for('dashboard') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg></span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="{{ url_for('prediction') }}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">New Prediction</span>
+                </a>
+                <div class="nav-divider"></div>
+                <p class="nav-section-label">Analytics</p>
+                <a href="{{ url_for('history') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">History</span>
+                </a>
+                <a href="{{ url_for('health_assistant') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/><path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z"/></svg></span>
+                    <span class="nav-label">AI Assistant</span>
+                </a>
+                <a href="{{ url_for('future_prediction') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Future Forecast</span>
+                </a>
+                <div class="nav-divider"></div>
+                <p class="nav-section-label">Wellness</p>
+                <a href="{{ url_for('recommendations_page') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Recommendations</span>
+                </a>
+                <a href="{{ url_for('reminders') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg></span>
+                    <span class="nav-label">Reminders</span>
+                </a>
+                <div class="nav-divider"></div>
+                <p class="nav-section-label">Tools</p>
+                <a href="{{ url_for('mathematics') }}" class="active">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg></span>
+                    <span class="nav-label">Mathematics</span>
+                </a>
+                <a href="{{ url_for('report') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Report</span>
+                </a>
+                <div class="nav-divider"></div>
+                <p class="nav-section-label">System</p>
+                <a href="{{ url_for('emergency') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Emergency</span>
+                </a>
+                <a href="{{ url_for('admin') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg></span>
+                    <span class="nav-label">Admin</span>
+                </a>
+                <a href="{{ url_for('settings') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header compact">
+                <div>
+                    <p class="eyebrow">Mathematical Foundation</p>
+                    <h1>Markov Chains &amp; Chapman–Kolmogorov</h1>
+                    <p class="muted">How HealthGuard AI forecasts personalized health risk using discrete-time Markov chains and the Chapman–Kolmogorov equation.</p>
+                </div>
+                <a class="primary-action" href="{{ url_for('prediction') }}">Run Forecast</a>
+            </header>
+
+            <!-- 1. Project overview -->
+            <section class="content-grid two-columns">
+                <article class="panel">
+                    <p class="eyebrow">Project Overview</p>
+                    <h2>HealthGuard AI: Personalized Health Risk Forecasting Using Markov Chains</h2>
+                    <p class="muted">HealthGuard AI models how a person's wellness state evolves over time as a discrete-time Markov chain. Given the current wellness state and a calibrated transition probability matrix P, the Chapman–Kolmogorov equation computes the probability of being in each wellness state after n future time periods.</p>
+                    <div class="step-row">
+                        <span>1. Collect Vitals &amp; Habits</span>
+                        <span>2. Classify State → π(0)</span>
+                        <span>3. Compute P^n</span>
+                        <span>4. π(n) = π(0) × P^n</span>
+                    </div>
+                </article>
+                <article class="panel">
+                    <p class="eyebrow">Health State Space S</p>
+                    <h2>Four Discrete Wellness States</h2>
+                    <p class="muted">The state space S = {Excellent, Good, Fair, Needs Attention} is defined by a rule-based wellness score derived from body metrics, vitals, sleep, exercise, hydration, and food habits.</p>
+                    <div class="probability-list">
+                        <div>
+                            <span><span class="badge excellent">Excellent</span></span>
+                            <strong>Risk score ≤ 1</strong>
+                        </div>
+                        <div>
+                            <span><span class="badge good">Good</span></span>
+                            <strong>Risk score 2 – 4</strong>
+                        </div>
+                        <div>
+                            <span><span class="badge fair">Fair</span></span>
+                            <strong>Risk score 5 – 7</strong>
+                        </div>
+                        <div>
+                            <span><span class="badge needs-attention">Needs Attention</span></span>
+                            <strong>Risk score ≥ 8</strong>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 2. Markov property -->
+            <section class="content-grid two-columns">
+                <article class="panel">
+                    <p class="eyebrow">The Markov Property</p>
+                    <h2>Future state depends only on the present state</h2>
+                    <p class="muted">A stochastic process {X₀, X₁, X₂, …} is a Markov chain if:</p>
+                    <div class="matrix-animation">
+                        <span>P(X_{n+1} = j</span>
+                        <span>|</span>
+                        <span>X_n = i, X_{n-1}, …)</span>
+                        <span>=</span>
+                        <span>P(X_{n+1} = j | X_n = i)</span>
+                    </div>
+                    <p class="muted">This means the next wellness state depends only on the current state, not on the full history. For periodic health assessments, current lifestyle inputs capture the relevant risk information, making the Markov assumption a reasonable and practical model.</p>
+                </article>
+                <article class="panel">
+                    <p class="eyebrow">Initial State Vector π(0)</p>
+                    <h2>One-hot probability row vector</h2>
+                    <p class="muted">The current wellness state is encoded as a row probability vector π(0) of length 4 — one entry per state. Probability 1 is placed at the current state, 0 elsewhere.</p>
+                    <div class="matrix-animation">
+                        <span>Excellent</span>
+                        <span>Good</span>
+                        <span>Fair</span>
+                        <span>Needs Attention</span>
+                    </div>
+                    <div class="matrix-animation">
+                        <span>[ 0</span>
+                        <span>, 1</span>
+                        <span>, 0</span>
+                        <span>, 0 ]</span>
+                    </div>
+                    <p class="muted">Example above: person is currently in the "Good" state. This one-hot vector is multiplied by P^n to produce the n-step forecast π(n).</p>
+                </article>
+            </section>
+
+            <!-- 3. Transition Matrix -->
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Transition Probability Matrix P</p>
+                        <h2>P[i][j] = probability of moving from state i to state j in one period</h2>
+                    </div>
+                    <span class="matrix-source">Each row sums to 1.0</span>
+                </div>
+                <p class="muted">P is a 4×4 row-stochastic matrix. Each row i represents the conditional distribution over next states given the current state is i. Because probabilities must sum to 1, every row sum equals exactly 1.0. The matrix is estimated from clinical evidence and calibrated to observed wellness transitions.</p>
+                <div class="table-wrap">
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>Current State ↓ / Next State →</th>
+                                {% for state in states %}
+                                <th>{{ state }}</th>
+                                {% endfor %}
+                                <th>Row Sum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in transition_matrix %}
+                            <tr>
+                                <th>{{ states[loop.index0] }}</th>
+                                {% for probability in row %}
+                                <td>
+                                    <span class="probability-cell" style="--probability: {{ probability }};">{{ '%.2f'|format(probability) }}</span>
+                                </td>
+                                {% endfor %}
+                                <td><strong>{{ '%.2f'|format(row | sum) }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="muted">Example reading: a person in "Good" (row 2) has a 62% chance of staying Good, 18% chance of improving to Excellent, 17% chance of declining to Fair, and 3% chance of reaching Needs Attention — after one period.</p>
+            </section>
+
+            <!-- 4. Chapman-Kolmogorov Equation -->
+            <section class="content-grid two-columns">
+                <article class="panel">
+                    <p class="eyebrow">Chapman–Kolmogorov Equation</p>
+                    <h2>π(n) = π(0) × P<sup>n</sup></h2>
+                    <p class="muted">To forecast the state distribution after n periods, HealthGuard AI applies three steps:</p>
+                    <ol style="padding-left: 1.5rem; color: var(--text-muted); line-height: 2.2; margin: 0.75rem 0;">
+                        <li>Form the one-hot vector π(0) for the current state.</li>
+                        <li>Compute the n-step matrix P^n = P × P × … × P (n multiplications).</li>
+                        <li>Multiply π(0) × P^n to get π(n) — the future probability distribution.</li>
+                    </ol>
+                    <div class="matrix-animation">
+                        <span>π(0)</span>
+                        <span>×</span>
+                        <span>P<sup>n</sup></span>
+                        <span>=</span>
+                        <span>π(n)</span>
+                    </div>
+                    <p class="muted">The most likely future state is argmax(π(n)). The model forecasts for n = 1, 3, 6, and 12 periods.</p>
+                </article>
+                <article class="panel">
+                    <p class="eyebrow">Computing P^n — Chapman–Kolmogorov Identity</p>
+                    <h2>P<sup>n+m</sup> = P<sup>n</sup> × P<sup>m</sup></h2>
+                    <p class="muted">The Chapman–Kolmogorov identity states that the n+m step probability can be decomposed into an n-step and an m-step transition. HealthGuard AI uses this to compute P^n by repeated matrix multiplication:</p>
+                    <div class="matrix-animation">
+                        <span>P<sup>1</sup></span>
+                        <span>→</span>
+                        <span>P<sup>2</sup> = P × P</span>
+                        <span>→</span>
+                        <span>P<sup>n</sup> = P<sup>n-1</sup> × P</span>
+                    </div>
+                    <p class="muted">For a 12-month forecast, P is multiplied by itself 11 more times. The (i, j) entry of P^n gives the probability of moving from state i to state j in exactly n steps — regardless of the path taken through intermediate states.</p>
+                    <div class="matrix-animation">
+                        <span>P<sup>12</sup></span>
+                        <span>=</span>
+                        <span>P × P × … × P</span>
+                        <span>&nbsp;(×12)</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 5. Worked Example -->
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Worked Example</p>
+                        <h2>Starting state: Good — Forecasting 1, 3, 6, and 12 months ahead</h2>
+                    </div>
+                </div>
+                <p class="muted">π(0) = [0, 1, 0, 0]. Applying the baseline transition matrix P^n for n = 1, 3, 6, 12 gives the following wellness probability distributions. Each row is computed as π(0) × P^n using the Chapman–Kolmogorov equation.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Period (n)</th>
+                                <th>Excellent</th>
+                                <th>Good</th>
+                                <th>Fair</th>
+                                <th>Needs Attention</th>
+                                <th>Most Likely State</th>
+                                <th>Fine (Exc + Good)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>π(0) — Current</td>
+                                <td>0.00%</td>
+                                <td>100.00%</td>
+                                <td>0.00%</td>
+                                <td>0.00%</td>
+                                <td><span class="badge good">Good</span></td>
+                                <td><strong>100%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>1 month (P¹)</td>
+                                <td>18.00%</td>
+                                <td>62.00%</td>
+                                <td>17.00%</td>
+                                <td>3.00%</td>
+                                <td><span class="badge good">Good</span></td>
+                                <td><strong>80%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>3 months (P³)</td>
+                                <td>~26.9%</td>
+                                <td>~52.2%</td>
+                                <td>~17.6%</td>
+                                <td>~3.3%</td>
+                                <td><span class="badge good">Good</span></td>
+                                <td><strong>~79%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>6 months (P⁶)</td>
+                                <td>~32.5%</td>
+                                <td>~44.5%</td>
+                                <td>~18.0%</td>
+                                <td>~5.0%</td>
+                                <td><span class="badge good">Good</span></td>
+                                <td><strong>~77%</strong></td>
+                            </tr>
+                            <tr>
+                                <td>12 months (P¹²)</td>
+                                <td>~36.1%</td>
+                                <td>~38.2%</td>
+                                <td>~18.5%</td>
+                                <td>~7.2%</td>
+                                <td><span class="badge good">Good</span></td>
+                                <td><strong>~74%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="muted">As n → ∞, the distribution converges toward the stationary distribution of the Markov chain — the long-run proportion of time spent in each state, independent of the starting state. For the baseline matrix above, the stationary distribution is approximately Excellent ≈ 39%, Good ≈ 35%, Fair ≈ 18%, Needs Attention ≈ 8%.</p>
+            </section>
+
+            <!-- 6. Scenario Forecasting -->
+            <section class="content-grid two-columns">
+                <article class="panel">
+                    <p class="eyebrow">Scenario A — Favorable Habit Matrix P<sub>F</sub></p>
+                    <h2>π(n) = π(0) × P<sub>F</sub><sup>n</sup></h2>
+                    <p class="muted">When a person maintains healthy food, regular exercise, sufficient sleep, and adequate hydration, the transition matrix shifts favorably — higher probability of remaining Excellent or improving, lower probability of declining. HealthGuard AI uses a calibrated favorable matrix for this scenario.</p>
+                    <div class="probability-list">
+                        <div><span>Excellent → Excellent</span><strong>82%</strong></div>
+                        <div><span>Good → Excellent</span><strong>28%</strong></div>
+                        <div><span>Fair → Good</span><strong>34%</strong></div>
+                        <div><span>Needs Attention → Needs Attention</span><strong>45%</strong></div>
+                    </div>
+                </article>
+                <article class="panel">
+                    <p class="eyebrow">Scenario B — Unfavorable Habit Matrix P<sub>U</sub></p>
+                    <h2>π(n) = π(0) × P<sub>U</sub><sup>n</sup></h2>
+                    <p class="muted">With poor sleep, low exercise, high junk food, and low water intake, the transition matrix shifts adversely — higher probability of declining, lower probability of staying or improving. This what-if scenario shows how quickly habits affect long-run risk.</p>
+                    <div class="probability-list">
+                        <div><span>Excellent → Excellent</span><strong>58%</strong></div>
+                        <div><span>Good → Excellent</span><strong>8%</strong></div>
+                        <div><span>Fair → Needs Attention</span><strong>34%</strong></div>
+                        <div><span>Needs Attention → Needs Attention</span><strong>74%</strong></div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- 7. Lifestyle-adjusted matrix -->
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Personalized Transition Matrix</p>
+                        <h2>HealthGuard AI adjusts P based on each person's actual lifestyle inputs</h2>
+                    </div>
+                </div>
+                <p class="muted">Rather than using a single fixed matrix for everyone, HealthGuard AI builds a personalized transition matrix by shifting the baseline P according to the person's current lifestyle pressure — computed from sleep duration, exercise frequency, water intake, junk food frequency, and breakfast regularity. A worsening pressure term shifts probability mass from the diagonal (staying in the same state) to the next-worse state. This ensures the forecast reflects the individual's actual habits, not only clinical averages.</p>
+                <div class="content-grid three-columns" style="margin-top:1.25rem;">
+                    <div class="panel" style="padding:1rem;">
+                        <h3>Body Metrics Score</h3>
+                        <ul style="padding-left:1.2rem;color:var(--text-muted);line-height:2;">
+                            <li>BMI ≥ 35 → +2 pts</li>
+                            <li>BMI 30–34.9 → +1 pt</li>
+                            <li>BMI &lt; 18.5 → +1 pt</li>
+                            <li>Age ≥ 65 → +1 pt</li>
+                            <li>Age 45–64 → +1 pt</li>
+                        </ul>
+                    </div>
+                    <div class="panel" style="padding:1rem;">
+                        <h3>Vitals Score</h3>
+                        <ul style="padding-left:1.2rem;color:var(--text-muted);line-height:2;">
+                            <li>BP ≥ 180/120 → +4 pts</li>
+                            <li>BP ≥ 140/90 → +2 pts</li>
+                            <li>BP ≥ 130/80 → +1 pt</li>
+                            <li>HR &lt; 50 or ≥ 100 → +1 pt</li>
+                        </ul>
+                    </div>
+                    <div class="panel" style="padding:1rem;">
+                        <h3>Lifestyle Score</h3>
+                        <ul style="padding-left:1.2rem;color:var(--text-muted);line-height:2;">
+                            <li>Exercise &lt; 2 days/wk → +2 pts</li>
+                            <li>Exercise ≥ 5 days/wk → −1 pt</li>
+                            <li>Sleep &lt; 5 hrs → +2 pts</li>
+                            <li>Sleep 7–9 hrs → −1 pt</li>
+                            <li>Junk food daily/often → +2 pts</li>
+                            <li>Water &lt; 1.5 L/day → +1 pt</li>
+                            <li>Fruit/veg intake high → −1 pt</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Full transition matrix again with percentages -->
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Baseline Transition Matrix — Visual View</p>
+                        <h2>Cell shading encodes transition probability magnitude</h2>
+                    </div>
+                    <span class="matrix-source">Darker = higher probability</span>
+                </div>
+                <div class="table-wrap">
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th>Current →</th>
+                                {% for state in states %}
+                                <th>{{ state }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in transition_matrix %}
+                            <tr>
+                                <th>{{ states[loop.index0] }}</th>
+                                {% for probability in row %}
+                                <td>
+                                    <span class="probability-cell" style="--probability: {{ probability }};">{{ '%.0f'|format(probability * 100) }}%</span>
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

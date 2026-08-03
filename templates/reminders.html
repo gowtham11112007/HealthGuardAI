@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Health Reminders | HealthGuard AI — Markov Chain Risk Forecasting</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><div class="app-shell">                        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-mark">HG</span>
+                <div>
+                    <strong>HealthGuard AI</strong>
+                    <small>Health Risk Forecasting</small>
+                </div>
+            </div>
+            <nav>
+                <p class="nav-section-label">Main</p>
+                <a href="{{ url_for('index') }}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg></span>
+                    <span class="nav-label">Overview</span>
+                </a>
+                <a href="{{ url_for('dashboard') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg></span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="{{ url_for('prediction') }}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">New Prediction</span>
+                </a>
+                <div class="nav-divider"></div>
+                <p class="nav-section-label">Analytics</p>
+                <a href="{{ url_for('history') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">History</span>
+                </a>
+                <a href="{{ url_for('health_assistant') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/><path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z"/></svg></span>
+                    <span class="nav-label">AI Assistant</span>
+                </a>
+                <a href="{{ url_for('future_prediction') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Future Forecast</span>
+                </a>
+                <div class="nav-divider"></div>
+                <p class="nav-section-label">Wellness</p>
+                <a href="{{ url_for('recommendations_page') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Recommendations</span>
+                </a>
+                <a href="{{ url_for('reminders') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}" class="active">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg></span>
+                    <span class="nav-label">Reminders</span>
+                </a>
+                <div class="nav-divider"></div>
+                <p class="nav-section-label">Tools</p>
+                <a href="{{ url_for('mathematics') }}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg></span>
+                    <span class="nav-label">Mathematics</span>
+                </a>
+                <a href="{{ url_for('report') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Report</span>
+                </a>
+                <div class="nav-divider"></div>
+                <p class="nav-section-label">System</p>
+                <a href="{{ url_for('emergency') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Emergency</span>
+                </a>
+                <a href="{{ url_for('admin') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg></span>
+                    <span class="nav-label">Admin</span>
+                </a>
+                <a href="{{ url_for('settings') }}{% if selected_person_id %}?person_id={{ selected_person_id }}{% endif %}">
+                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg></span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+        </aside><main class="main-content"><header class="page-header compact"><div><p class="eyebrow">Medication Reminder</p><h1>Daily Health Schedule</h1></div></header>
+            <section class="panel filter-panel">
+                <form class="filter-bar" method="get" action="{{ url_for('reminders') }}">
+                    <label>View Patient
+                        <select name="person_id" onchange="this.form.submit()">
+                            <option value="">All patients</option>
+                            {% for person in people %}
+                            <option value="{{ person.person_id }}" {% if person.person_id == selected_person_id %}selected{% endif %}>{{ person.person_name }}{% if person.contact %} · {{ person.contact }}{% endif %}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    {% if selected_person_id %}
+                    <span class="selected-patient-badge">{% if selected_person %}{{ selected_person.person_name }}{% endif %}</span>
+                    <a class="secondary-action" href="{{ url_for('reminders') }}">Clear</a>
+                    {% endif %}
+                </form>
+            </section>
+            {% if selected_person and latest_record %}
+            <section class="patient-context-bar">
+                <div class="pcb-identity">
+                    <div class="pcb-avatar">{{ latest_record.person_name[0]|upper }}</div>
+                    <div>
+                        <strong>{{ latest_record.person_name }}</strong>
+                        <span class="muted">{{ latest_record.age }} yrs · {{ latest_record.gender }}{% if latest_record.contact %} · {{ latest_record.contact }}{% endif %}</span>
+                    </div>
+                </div>
+                <div class="pcb-vitals">
+                    <div class="pcb-stat"><span>BMI</span><strong>{{ latest_record.bmi }}</strong></div>
+                    <div class="pcb-stat"><span>Blood Pressure</span><strong>{{ latest_record.systolic_bp }}/{{ latest_record.diastolic_bp }}</strong></div>
+                    <div class="pcb-stat"><span>Blood Sugar</span><strong>{{ latest_record.blood_sugar }}</strong></div>
+                    <div class="pcb-stat"><span>Health Score</span><strong>{{ latest_record.health_score or "--" }}</strong></div>
+                    <div class="pcb-stat"><span>Risk State</span><span class="badge {{ latest_record.risk_state|lower|replace(" ", "-") }}">{{ latest_record.risk_state }}</span></div>
+                </div>
+            </section>
+            {% endif %}
+            {% if latest_record %}
+            <!-- Patient-specific reminders based on their actual record data -->
+            <section class="content-grid three-columns">
+
+                <article class="panel reminder-card">
+                    <div class="reminder-icon-wrap water">💧</div>
+                    <h2>Hydration</h2>
+                    <div class="reminder-time">Every 2 hours</div>
+                    <p class="muted">Target <strong>{{ latest_record.water_intake or '2.5' }} L</strong> per day. You're currently at {{ latest_record.water_intake or '—' }} L.</p>
+                    <label class="inline-check"><input type="checkbox" checked><span>Reminder on</span></label>
+                </article>
+
+                <article class="panel reminder-card">
+                    <div class="reminder-icon-wrap exercise">🏃</div>
+                    <h2>Exercise</h2>
+                    <div class="reminder-time">6:30 AM daily</div>
+                    <p class="muted">Current frequency: <strong>{{ latest_record.exercise_frequency or '—' }} days/week</strong>.
+                    {% if latest_record.exercise_frequency and latest_record.exercise_frequency|int < 3 %}Target at least 4–5 days.{% else %}Keep up the good work!{% endif %}</p>
+                    <label class="inline-check"><input type="checkbox" checked><span>Reminder on</span></label>
+                </article>
+
+                <article class="panel reminder-card">
+                    <div class="reminder-icon-wrap sleep">🌙</div>
+                    <h2>Sleep</h2>
+                    <div class="reminder-time">10:30 PM bedtime</div>
+                    <p class="muted">Current sleep: <strong>{{ latest_record.sleep_hours or '—' }} hrs/night</strong>.
+                    {% if latest_record.sleep_hours and latest_record.sleep_hours|float < 7 %}Aim for 7–9 hours.{% else %}Sleep schedule is healthy.{% endif %}</p>
+                    <label class="inline-check"><input type="checkbox" checked><span>Reminder on</span></label>
+                </article>
+
+                <article class="panel reminder-card">
+                    <div class="reminder-icon-wrap vitals">❤️</div>
+                    <h2>Blood Pressure Check</h2>
+                    <div class="reminder-time">Every morning</div>
+                    <p class="muted">Last recorded: <strong>{{ latest_record.systolic_bp }}/{{ latest_record.diastolic_bp }} mmHg</strong>.
+                    {% if latest_record.systolic_bp|int > 130 %}<span style="color:#ef4444">Above normal — monitor daily.</span>{% else %}Within range.{% endif %}</p>
+                    <label class="inline-check"><input type="checkbox" {% if latest_record.systolic_bp|int > 130 %}checked{% endif %}><span>Reminder on</span></label>
+                </article>
+
+                <article class="panel reminder-card">
+                    <div class="reminder-icon-wrap sugar">🩸</div>
+                    <h2>Blood Sugar Check</h2>
+                    <div class="reminder-time">Before meals</div>
+                    <p class="muted">Last reading: <strong>{{ latest_record.blood_sugar }} mg/dL</strong>.
+                    {% if latest_record.blood_sugar|float > 126 %}<span style="color:#ef4444">Elevated — check before each meal.</span>{% elif latest_record.blood_sugar|float > 100 %}Pre-diabetic range — check twice daily.{% else %}Normal — weekly check sufficient.{% endif %}</p>
+                    <label class="inline-check"><input type="checkbox" {% if latest_record.blood_sugar|float > 100 %}checked{% endif %}><span>Reminder on</span></label>
+                </article>
+
+                <article class="panel reminder-card">
+                    <div class="reminder-icon-wrap checkup">🏥</div>
+                    <h2>Doctor Checkup</h2>
+                    <div class="reminder-time">
+                        {% if latest_record.risk_state == 'Needs Attention' %}This week
+                        {% elif latest_record.risk_state == 'Fair' %}Monthly
+                        {% elif latest_record.risk_state == 'Good' %}Every 3 months
+                        {% else %}Every 6 months{% endif %}
+                    </div>
+                    <p class="muted">Risk state: <span class="badge {{ latest_record.risk_state|lower|replace(' ', '-') }}">{{ latest_record.risk_state }}</span>
+                    {% if latest_record.suspected_disease and latest_record.suspected_disease != 'None' %} · {{ latest_record.suspected_disease }}{% endif %}</p>
+                    <label class="inline-check"><input type="checkbox" checked><span>Reminder on</span></label>
+                </article>
+
+                {% if latest_record.smoking_status and latest_record.smoking_status|lower not in ['no', 'none', 'never', 'non-smoker'] %}
+                <article class="panel reminder-card">
+                    <div class="reminder-icon-wrap smoke">🚭</div>
+                    <h2>Quit Smoking Support</h2>
+                    <div class="reminder-time">Daily check-in</div>
+                    <p class="muted">Status: <strong>{{ latest_record.smoking_status }}</strong>. Quitting reduces your cardiac risk by up to 50% within a year.</p>
+                    <label class="inline-check"><input type="checkbox" checked><span>Reminder on</span></label>
+                </article>
+                {% endif %}
+
+                <article class="panel reminder-card">
+                    <div class="reminder-icon-wrap meals">🥗</div>
+                    <h2>Meal Tracking</h2>
+                    <div class="reminder-time">Before each meal</div>
+                    <p class="muted"><strong>{{ latest_record.meals_per_day or '3' }} meals/day</strong> recorded.
+                    Junk food: <strong>{{ latest_record.junk_food_frequency or '—' }}</strong>. Aim for balanced, low-sodium meals.</p>
+                    <label class="inline-check"><input type="checkbox"><span>Reminder on</span></label>
+                </article>
+
+            </section>
+
+            {% else %}
+            <section class="empty-state">
+                <div class="empty-icon">🔔</div>
+                <h2>Select a patient to personalise reminders</h2>
+                <p>Reminders adapt to the patient's actual vitals, risk state, exercise frequency, sleep hours, and conditions.</p>
+                <a class="primary-action" href="{{ url_for('prediction') }}">New Assessment</a>
+            </section>
+            {% endif %}
+            </main></div><script src="{{ url_for('static', filename='js/script.js') }}"></script></body></html>
