@@ -50,8 +50,17 @@ from health_model import (
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "data")
-CSV_PATH = os.path.join(DATA_DIR, "health_records.csv")
+if os.environ.get("VERCEL"):
+    import shutil
+    DATA_DIR = "/tmp/data"
+    os.makedirs(DATA_DIR, exist_ok=True)
+    orig_csv = os.path.join(BASE_DIR, "data", "health_records.csv")
+    CSV_PATH = os.path.join(DATA_DIR, "health_records.csv")
+    if not os.path.exists(CSV_PATH) and os.path.exists(orig_csv):
+        shutil.copy(orig_csv, CSV_PATH)
+else:
+    DATA_DIR = os.path.join(BASE_DIR, "data")
+    CSV_PATH = os.path.join(DATA_DIR, "health_records.csv")
 
 CSV_FIELDS = [
     "id",
